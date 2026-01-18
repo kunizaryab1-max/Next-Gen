@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NexGen Vault | Secure Withdrawal</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .withdraw-container { max-width: 500px; margin: 50px auto; padding: 20px; }
+        .input-group { margin-bottom: 20px; text-align: left; }
+        .input-group label { display: block; margin-bottom: 8px; color: var(--primary-neon); font-size: 14px; }
+        
+        select, input { 
+            width: 100%; padding: 14px; border-radius: 12px; 
+            background: rgba(0,0,0,0.5); border: 1px solid rgba(188, 19, 254, 0.4); 
+            color: white; outline: none; transition: 0.3s;
+            box-sizing: border-box; /* Padding fix */
+        }
+        
+        select:focus, input:focus {
+            border-color: var(--primary-neon);
+            box-shadow: 0 0 10px rgba(0, 255, 136, 0.2);
+        }
+
+        .balance-display { text-align: center; margin-bottom: 30px; border: 1px solid var(--primary-neon); padding: 30px; }
+        .note { color: #888; font-size: 12px; margin-top: 15px; text-align: center; }
+        
+        /* Dropdown fix for dark theme */
+        option { background: #111; color: white; }
+    </style>
+</head>
+<body style="background: #050505; color: white; font-family: 'Space Grotesk', sans-serif;">
+
+    <div class="withdraw-container">
+        <div class="glass-card balance-display">
+            <p style="text-transform: uppercase; letter-spacing: 2px; font-size: 12px; color: #888;">Available Assets</p>
+            <h1 id="user-balance" style="color: #00ff88; font-size: 3.5rem; margin: 10px 0;">0.00</h1>
+            <span style="color: #00ff88; font-size: 14px;">USD (Verified)</span>
+        </div>
+
+        <div class="glass-card">
+            <h2 style="margin-bottom: 25px; text-align: center; letter-spacing: 1px;">Secure Cashout</h2>
+            
+            <div class="input-group">
+                <label><i class="fas fa-wallet" style="margin-right: 8px;"></i> Payout Method</label>
+                <select id="method">
+                    <option value="jazzcash">JazzCash (Instant)</option>
+                    <option value="easypaisa">EasyPaisa (Instant)</option>
+                    <option value="bank">Direct Bank Node</option>
+                </select>
+            </div>
+
+            <div class="input-group">
+                <label><i class="fas fa-fingerprint" style="margin-right: 8px;"></i> Account/ID Number</label>
+                <input type="text" id="account-number" placeholder="e.g. 03xx xxxxxxx" required>
+            </div>
+
+            <div class="input-group">
+                <label><i class="fas fa-dollar-sign" style="margin-right: 8px;"></i> Amount to Dispatch</label>
+                <input type="number" id="withdraw-amount" placeholder="Min. $5.00" step="0.01">
+            </div>
+
+            <button onclick="requestWithdraw()" class="btn-primary" style="width: 100%; border: none; cursor: pointer; padding: 16px;">
+                Initialize Withdrawal <i class="fas fa-paper-plane" style="margin-left: 8px;"></i>
+            </button>
+        </div>
+
+        <p class="note"><i class="fas fa-shield-alt" style="color: #00ff88;"></i> NexGen Security: Node encryption active. Requests process within 24 hours.</p>
+    </div>
+
+    <script src="engine.js"></script>
+</body>
+</html>
+
